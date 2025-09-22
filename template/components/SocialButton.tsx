@@ -1,11 +1,11 @@
 import React, { Component } from "react";
-import { TouchableOpacity, Text, StyleSheet } from "react-native";
+import { TouchableOpacity, Text, StyleSheet, View } from "react-native";
 
 type SocialButtonProps = {
   title: string;
   onPress: () => void;
   backgroundColor: string;
-  icon: string;
+  icon: React.ReactNode;
 };
 
 export default class SocialButton extends Component<SocialButtonProps> {
@@ -15,9 +15,10 @@ export default class SocialButton extends Component<SocialButtonProps> {
         style={[styles.button, { backgroundColor: this.props.backgroundColor }]}
         onPress={this.props.onPress}
       >
-        <Text style={styles.buttonText}>
-          {this.props.icon} {this.props.title}
-        </Text>
+        <View style={styles.buttonContent}>
+          <View style={styles.iconContainer}>{this.props.icon}</View>
+          <Text style={styles.buttonText}>{this.props.title}</Text>
+        </View>
       </TouchableOpacity>
     );
   }
@@ -30,6 +31,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     marginVertical: 8,
     alignItems: "center",
+  },
+  buttonContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  iconContainer: {
+    marginRight: 8,
   },
   buttonText: {
     fontSize: 16,
